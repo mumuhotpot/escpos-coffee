@@ -98,12 +98,17 @@ public final class StarPrntPrinter extends Printer {
 
     @Override
     public Printer buzz() throws IOException {
+        return buzz(3);
+    }
+
+    @Override
+    public Printer buzz(int numberOfBeeps) throws IOException {
         write(ESC);
         write(GS);
         write(EM);
         write(DC2);
         write(1);
-        write(3);  // Number of beeps
+        write(numberOfBeeps);  // Number of beeps
         write(0);
         return this;
     }

@@ -98,9 +98,14 @@ public final class EscPosPrinter extends Printer {
 
     @Override
     public Printer buzz() throws IOException {
+        return buzz(3);
+    }
+
+    @Override
+    public Printer buzz(int numberOfBeeps) throws IOException {
         write(ESC);
         write('B');
-        write(3);  // Number of beeps
+        write(numberOfBeeps);  // Number of beeps
         write(9);  // Buzz for 100 * t ms
         return this;
     }
