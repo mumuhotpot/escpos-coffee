@@ -218,6 +218,15 @@ public abstract class Printer implements Closeable, Flushable, Commands {
     public abstract Printer buzz() throws IOException;
 
     /**
+     * Sends pulse to sound the buzzer.
+     *
+     * @param numberOfBeeps number of beeps to sound
+     * @return this object
+     * @throws IOException if an I/O error occurs
+     */
+    public abstract Printer buzz(int numberOfBeeps) throws IOException;
+
+    /**
      * Gets the style commands to be sent to printer.
      *
      * @param style text style to be used
